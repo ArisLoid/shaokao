@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>烧烤食材计时器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ff6b6b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 8px;
+            height: 24px;
+            background: #ff6b6b;
+            border-radius: 4px;
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .ingredients-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .ingredients-grid::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .ingredients-grid::-webkit-scrollbar-thumb {
+            background: #ff6b6b;
+            border-radius: 10px;
+        }
+
+        .ingredient-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .ingredient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+            border-color: #ff6b6b;
+        }
+
+        .ingredient-card.selected {
+            border-color: #ff6b6b;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+            box-shadow: 0 8px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .ingredient-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .ingredient-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .detail-content {
+            min-height: 200px;
+        }
+
+        .no-selection {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .no-selection .emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #ff6b6b;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-label::before {
+            content: '•';
+            color: #ff6b6b;
+            font-size: 1.5rem;
+        }
+
+        .detail-value {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .dish-list {
+            list-style: none;
+        }
+
+        .dish-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dish-item:last-child {
+            border-bottom: none;
+        }
+
+        .dish-name {
+            font-weight: 500;
+        }
+
+        .dish-time {
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .timer-section {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .timer-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .timer-unit {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px 30px;
+            min-width: 120px;
+            backdrop-filter: blur(10px);
+        }
+
+        .timer-value {
+            font-size: 3rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timer-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .timer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer-btn:active {
+            transform: translateY(0);
+        }
+
+        .start-btn {
+            background: white;
+            color: #ff6b6b;
+        }
+
+        .pause-btn {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .selected-ingredients {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .selected-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .selected-tag {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .selected-tag .emoji {
+            font-size: 1.2rem;
+        }
+
+        .selected-tag .name {
+            font-weight: 500;
+        }
+
+        .selected-tag .time {
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .timer-warning {
+            animation: pulse 1s infinite;
+            background: #ffc107 !important;
+            color: #333 !important;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .timer-finished {
+            animation: bounce 0.5s infinite alternate;
+            background: #28a745 !important;
+            color: white !important;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍖 烧烤食材计时器</h1>
+            <p>选择食材，查看烤制时间和推荐调料，开始完美烧烤！</p>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <h2 class="section-title">常用食材</h2>
+                <div class="ingredients-grid" id="ingredientsGrid">
+                    <!-- 食材卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">食材详情</h2>
+                <div class="detail-content" id="detailContent">
+                    <div class="no-selection">
+                        <div class="emoji">👆</div>
+                        <div>请选择左侧的食材查看详情</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timer-section" id="timerSection">
+            <h2 class="timer-title" id="timerTitle">⏰ 烤制计时器</h2>
+            <div class="timer-display" id="timerDisplay">
+                <div class="timer-unit">
+                    <div class="timer-value" id="hours">00</div>
+                    <div class="timer-label">小时</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-value" id="minutes">00</div>
+                    <div class="timer-label">分钟</div>
+                </div>
+                <div class="timer-unit">
+                    <div class="timer-value" id="seconds">00</div>
+                    <div class="timer-label">秒</div>
+                </div>
+            </div>
+            <div class="timer-controls">
+                <button class="timer-btn start-btn" id="startBtn" onclick="startTimer()">开始计时</button>
+                <button class="timer-btn pause-btn" id="pauseBtn" onclick="pauseTimer()" style="display: none;">暂停</button>
+                <button class="timer-btn reset-btn" onclick="resetTimer()">重置</button>
+            </div>
+        </div>
+
+        <div class="selected-ingredients" id="selectedIngredients" style="display: none;">
+            <h2 class="section-title">已选食材</h2>
+            <div class="selected-list" id="selectedList">
+                <!-- 已选食材将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🌶️ 完美烧烤，从精准计时开始 | 烧烤食材计时器 v1.0</p>
+        </div>
+    </div>
+
+    <script>
+        // 食材数据
+        const ingredients = [
+            {
+                id: 1,
+                name: "牛肉",
+                emoji: "🥩",
+                dishes: [
+                    { name: "烤牛排", time: 15, unit: "分钟" },
+                    { name: "烤牛肉串", time: 8, unit: "分钟" },
+                    { name: "烤牛腩", time: 45, unit: "分钟" }
+                ],
+                recommendedTime: 15,
+                seasoning: "黑胡椒、海盐、蒜末、迷迭香、橄榄油",
+                tips: "建议烤制前将牛肉室温放置30分钟，烤制后静置5分钟再切"
+            },
+            {
+                id: 2,
+                name: "羊肉",
+                emoji: "🍖",
+                dishes: [
+                    { name: "烤羊肉串", time: 12, unit: "分钟" },
+                    { name: "烤羊排", time: 25, unit: "分钟" },
+                    { name: "烤羊腿", time: 90, unit: "分钟" }
+                ],
+                recommendedTime: 12,
+                seasoning: "孜然粉、辣椒粉、花椒粉、盐、料酒、洋葱",
+                tips: "羊肉烤制前用洋葱和料酒腌制可去除膻味"
+            },
+            {
+                id: 3,
+                name: "鸡肉",
+                emoji: "🍗",
+                dishes: [
+                    { name: "烤鸡翅", time: 20, unit: "分钟" },
+                    { name: "烤鸡腿", time: 30, unit: "分钟" },
+                    { name: "烤鸡胸肉", time: 15, unit: "分钟" },
+                    { name: "烤整鸡", time: 60, unit: "分钟" }
+                ],
+                recommendedTime: 20,
+                seasoning: "生抽、老抽、蚝油、蜂蜜、蒜末、姜片、黑胡椒",
+                tips: "鸡肉烤制时要确保中心温度达到75°C，烤制过程中可刷蜂蜜水增加色泽"
+            },
+            {
+                id: 4,
+                name: "猪肉",
+                emoji: "🥓",
+                dishes: [
+                    { name: "烤五花肉", time: 15, unit: "分钟" },
+                    { name: "烤猪排", time: 20, unit: "分钟" },
+                    { name: "烤猪蹄", time: 60, unit: "分钟" },
+                    { name: "烤香肠", time: 10, unit: "分钟" }
+                ],
+                recommendedTime: 15,
+                seasoning: "韩式辣酱、蒜末、生抽、蜂蜜、白芝麻、香油",
+                tips: "五花肉烤制时要勤翻面，避免烤焦，油脂滴出时香气最浓"
+            },
+            {
+                id: 5,
+                name: "鱼类",
+                emoji: "🐟",
+                dishes: [
+                    { name: "烤整条鱼", time: 25, unit: "分钟" },
+                    { name: "烤鱼片", time: 10, unit: "分钟" },
+                    { name: "烤三文鱼", time: 12, unit: "分钟" }
+                ],
+                recommendedTime: 25,
+                seasoning: "姜片、葱段、料酒、盐、蒸鱼豉油、蒜末、小米辣",
+                tips: "烤鱼前先用盐腌制10分钟，烤制时保持中火，避免鱼肉烤老"
+            },
+            {
+                id: 6,
+                name: "虾",
+                emoji: "🦐",
+                dishes: [
+                    { name: "烤大虾", time: 8, unit: "分钟" },
+                    { name: "烤虾仁", time: 5, unit: "分钟" },
+                    { name: "蒜蓉烤虾", time: 10, unit: "分钟" }
+                ],
+                recommendedTime: 8,
+                seasoning: "蒜末、黄油、白葡萄酒、柠檬、盐、黑胡椒、欧芹",
+                tips: "虾烤制时间不宜过长，变红卷曲即可，过久会变硬影响口感"
+            },
+            {
+                id: 7,
+                name: "玉米",
+                emoji: "🌽",
+                dishes: [
+                    { name: "烤玉米", time: 20, unit: "分钟" },
+                    { name: "黄油烤玉米", time: 25, unit: "分钟" }
+                ],
+                recommendedTime: 20,
+                seasoning: "黄油、盐、黑胡椒、辣椒粉、芝士粉、葱花",
+                tips: "带皮烤玉米可以锁住水分，烤制过程中刷黄油和调料"
+            },
+            {
+                id: 8,
+                name: "茄子",
+                emoji: "🍆",
+                dishes: [
+                    { name: "蒜蓉烤茄子", time: 20, unit: "分钟" },
+                    { name: "肉末烤茄子", time: 25, unit: "分钟" }
+                ],
+                recommendedTime: 20,
+                seasoning: "蒜末、生抽、蚝油、糖、小米辣、葱花、香油",
+                tips: "茄子要切厚片或对半切，烤制时刷油避免干燥，蒜蓉要多放才香"
+            },
+            {
+                id: 9,
+                name: "土豆",
+                emoji: "🥔",
+                dishes: [
+                    { name: "烤土豆片", time: 15, unit: "分钟" },
+                    { name: "烤土豆块", time: 30, unit: "分钟" },
+                    { name: "芝士烤土豆", time: 25, unit: "分钟" }
+                ],
+                recommendedTime: 15,
+                seasoning: "橄榄油、盐、黑胡椒、迷迭香、蒜末、芝士粉",
+                tips: "土豆切好后用清水浸泡去除淀粉，烤制前沥干水分，这样更酥脆"
+            },
+            {
+                id: 10,
+                name: "蘑菇",
+                emoji: "🍄",
+                dishes: [
+                    { name: "烤香菇", time: 12, unit: "分钟" },
+                    { name: "烤口蘑", time: 8, unit: "分钟" },
+                    { name: "黄油烤蘑菇", time: 15, unit: "分钟" }
+                ],
+                recommendedTime: 12,
+                seasoning: "黄油、蒜末、盐、黑胡椒、欧芹、柠檬汁",
+                tips: "口蘑烤制时会出汁，那是精华，不要倒掉，可以淋在蘑菇上"
+            },
+            {
+                id: 11,
+                name: "青椒",
+                emoji: "🫑",
+                dishes: [
+                    { name: "烤青椒", time: 10, unit: "分钟" },
+                    { name: "虎皮青椒", time: 12, unit: "分钟" }
+                ],
+                recommendedTime: 10,
+                seasoning: "盐、生抽、醋、蒜末、糖、香油",
+                tips: "青椒烤至表面焦黑，撕掉外皮，拌入调料，就是美味的虎皮青椒"
+            },
+            {
+                id: 12,
+                name: "面包",
+                emoji: "🍞",
+                dishes: [
+                    { name: "烤面包片", time: 3, unit: "分钟" },
+                    { name: "蒜香面包", time: 5, unit: "分钟" },
+                    { name: "黄油烤面包", time: 4, unit: "分钟" }
+                ],
+                recommendedTime: 3,
+                seasoning: "黄油、蒜末、欧芹、盐、芝士粉",
+                tips: "面包烤制时间很短，要密切注意，避免烤焦，金黄即可"
+            }
+        ];
+
+        // 状态管理
+        let selectedIngredients = [];
+        let currentIngredient = null;
+        let timerInterval = null;
+        let remainingTime = 0;
+        let isTimerRunning = false;
+        let timerEndTime = null;
+
+        // DOM元素
+        const ingredientsGrid = document.getElementById('ingredientsGrid');
+        const detailContent = document.getElementById('detailContent');
+        const selectedIngredientsDiv = document.getElementById('selectedIngredients');
+        const selectedList = document.getElementById('selectedList');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const timerSection = document.getElementById('timerSection');
+        const timerTitle = document.getElementById('timerTitle');
+        const timerDisplay = document.getElementById('timerDisplay');
+
+        // 初始化
+        function init() {
+            renderIngredients();
+            updateTimerDisplay(0);
+        }
+
+        // 渲染食材列表
+        function renderIngredients() {
+            ingredientsGrid.innerHTML = '';
+            ingredients.forEach(ingredient => {
+                const card = document.createElement('div');
+                card.className = `ingredient-card ${selectedIngredients.includes(ingredient.id) ? 'selected' : ''}`;
+                card.innerHTML = `
+                    <div class="ingredient-emoji">${ingredient.emoji}</div>
+                    <div class="ingredient-name">${ingredient.name}</div>
+                `;
+                card.onclick = () => toggleIngredientSelection(ingredient);
+                ingredientsGrid.appendChild(card);
+            });
+        }
+
+        // 切换食材选择
+        function toggleIngredientSelection(ingredient) {
+            const index = selectedIngredients.indexOf(ingredient.id);
+            if (index === -1) {
+                selectedIngredients.push(ingredient.id);
+                currentIngredient = ingredient;
+                setTimer(ingredient.recommendedTime * 60);
+            } else {
+                selectedIngredients.splice(index, 1);
+                if (currentIngredient && currentIngredient.id === ingredient.id) {
+                    if (selectedIngredients.length > 0) {
+                        const nextIngredient = ingredients.find(i => i.id === selectedIngredients[0]);
+                        currentIngredient = nextIngredient;
+                        setTimer(nextIngredient.recommendedTime * 60);
+                    } else {
+                        currentIngredient = null;
+                        resetTimer();
+                    }
+                }
+            }
+            renderIngredients();
+            renderDetail();
+            renderSelectedIngredients();
+        }
+
+        // 渲染食材详情
+        function renderDetail() {
+            if (!currentIngredient) {
+                detailContent.innerHTML = `
+                    <div class="no-selection">
+                        <div class="emoji">👆</div>
+                        <div>请选择左侧的食材查看详情</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const ingredient = currentIngredient;
+            detailContent.innerHTML = `
+                <div class="detail-item">
+                    <div class="detail-label">可做菜品</div>
+                    <ul class="dish-list">
+                        ${ingredient.dishes.map(dish => `
+                            <li class="dish-item">
+                                <span class="dish-name">${dish.name}</span>
+                                <span class="dish-time">${dish.time}${dish.unit}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">推荐烤制时间</div>
+                    <div class="detail-value">${ingredient.recommendedTime} 分钟</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">推荐调料</div>
+                    <div class="detail-value">${ingredient.seasoning}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">烤制小贴士</div>
+                    <div class="detail-value">${ingredient.tips}</div>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="timer-btn start-btn" style="background: #ff6b6b; color: white;" onclick="quickSetTimer(${ingredient.recommendedTime * 60})">
+                        快速设置计时器 (${ingredient.recommendedTime}分钟)
+                    </button>
+                </div>
+            `;
+        }
+
+        // 渲染已选食材
+        function renderSelectedIngredients() {
+            if (selectedIngredients.length === 0) {
+                selectedIngredientsDiv.style.display = 'none';
+                return;
+            }
+
+            selectedIngredientsDiv.style.display = 'block';
+            selectedList.innerHTML = '';
+
+            selectedIngredients.forEach(id => {
+                const ingredient = ingredients.find(i => i.id === id);
+                const tag = document.createElement('div');
+                tag.className = 'selected-tag';
+                tag.innerHTML = `
+                    <span class="emoji">${ingredient.emoji}</span>
+                    <span class="name">${ingredient.name}</span>
+                    <span class="time">${ingredient.recommendedTime}分钟</span>
+                `;
+                tag.onclick = () => {
+                    currentIngredient = ingredient;
+                    setTimer(ingredient.recommendedTime * 60);
+                    renderDetail();
+                    renderIngredients();
+                };
+                selectedList.appendChild(tag);
+            });
+        }
+
+        // 快速设置计时器
+        function quickSetTimer(seconds) {
+            setTimer(seconds);
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            isTimerRunning = false;
+            updateTimerButtons();
+        }
+
+        // 设置计时器时间
+        function setTimer(seconds) {
+            remainingTime = seconds;
+            updateTimerDisplay(seconds);
+            resetTimerStyles();
+        }
+
+        // 更新计时器显示
+        function updateTimerDisplay(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+
+            hoursEl.textContent = h.toString().padStart(2, '0');
+            minutesEl.textContent = m.toString().padStart(2, '0');
+            secondsEl.textContent = s.toString().padStart(2, '0');
+        }
+
+        // 更新计时器按钮状态
+        function updateTimerButtons() {
+            if (isTimerRunning) {
+                startBtn.style.display = 'none';
+                pauseBtn.style.display = 'inline-block';
+            } else {
+                startBtn.style.display = 'inline-block';
+                pauseBtn.style.display = 'none';
+            }
+        }
+
+        // 开始计时
+        function startTimer() {
+            if (remainingTime <= 0) {
+                alert('请先选择食材或设置时间！');
+                return;
+            }
+
+            if (isTimerRunning) return;
+
+            isTimerRunning = true;
+            timerEndTime = Date.now() + remainingTime * 1000;
+            updateTimerButtons();
+
+            timerInterval = setInterval(() => {
+                const now = Date.now();
+                remainingTime = Math.max(0, Math.ceil((timerEndTime - now) / 1000));
+                updateTimerDisplay(remainingTime);
+
+                // 最后1分钟警告
+                if (remainingTime <= 60 && remainingTime > 0) {
+                    timerDisplay.classList.add('timer-warning');
+                    timerTitle.textContent = '⚠️ 即将完成！';
+                }
+
+                if (remainingTime <= 0) {
+                    timerFinished();
+                }
+            }, 1000);
+        }
+
+        // 暂停计时
+        function pauseTimer() {
+            if (!isTimerRunning) return;
+
+            isTimerRunning = false;
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            updateTimerButtons();
+        }
+
+        // 重置计时器
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            isTimerRunning = false;
+            remainingTime = 0;
+            timerEndTime = null;
+            updateTimerDisplay(0);
+            updateTimerButtons();
+            resetTimerStyles();
+        }
+
+        // 计时器完成
+        function timerFinished() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            isTimerRunning = false;
+            remainingTime = 0;
+            updateTimerButtons();
+
+            // 播放完成动画
+            timerDisplay.classList.remove('timer-warning');
+            timerDisplay.classList.add('timer-finished');
+            timerTitle.textContent = '🎉 烤制完成！';
+
+            // 播放提示音（如果浏览器支持）
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.value = 0.3;
+                
+                oscillator.start();
+                setTimeout(() => {
+                    oscillator.stop();
+                }, 500);
+            } catch (e) {
+                // 忽略音频错误
+            }
+
+            // 显示完成提示
+            if (currentIngredient) {
+                alert(`🎉 ${currentIngredient.name}烤制完成！\n\n建议：\n${currentIngredient.tips}`);
+            } else {
+                alert('🎉 烤制完成！');
+            }
+        }
+
+        // 重置计时器样式
+        function resetTimerStyles() {
+            timerDisplay.classList.remove('timer-warning', 'timer-finished');
+            timerTitle.textContent = '⏰ 烤制计时器';
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
