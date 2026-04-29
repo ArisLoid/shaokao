@@ -384,6 +384,316 @@
             font-size: 0.9rem;
             background: #f8f9fa;
         }
+
+        /* 搜索和自定义食材样式 */
+        .search-container {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .search-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .add-custom-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-custom-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        /* 自定义食材表单模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+            padding: 5px;
+        }
+
+        .close-btn:hover {
+            color: #ff6b6b;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .modal-btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .modal-btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        /* 搜索结果样式 */
+        .search-results {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff5f5;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .search-result-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #ffcccc;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background: #fff0f0;
+        }
+
+        .search-result-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .search-result-info {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        /* 无结果提示 */
+        .no-results {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .no-results .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* 自定义食材标签样式 */
+        .custom-ingredient-tag {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%) !important;
+        }
+
+        .custom-ingredient-tag .time {
+            background: #2e7d32 !important;
+        }
+
+        /* 搜索高亮 */
+        .highlight {
+            background: #ffff00;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* 食材卡片自定义标识 */
+        .ingredient-card.custom {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        }
+
+        .ingredient-card.custom.selected {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            box-shadow: 0 8px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .custom-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .ingredient-card {
+            position: relative;
+        }
     </style>
 </head>
 <body>
@@ -396,6 +706,16 @@
         <div class="main-content">
             <div class="section">
                 <h2 class="section-title">常用食材</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" class="search-input" placeholder="搜索食材（如：牛肉、羊肉、鸡肉...）" onkeyup="handleSearchInput(event)">
+                        <button class="search-btn" onclick="searchIngredients()">🔍 搜索</button>
+                    </div>
+                    <button class="add-custom-btn" onclick="openCustomModal()">
+                        ➕ 添加自定义食材
+                    </button>
+                    <div id="searchResults" style="display: none;"></div>
+                </div>
                 <div class="ingredients-grid" id="ingredientsGrid">
                     <!-- 食材卡片将通过JavaScript动态生成 -->
                 </div>
@@ -444,6 +764,80 @@
 
         <div class="footer">
             <p>🌶️ 完美烧烤，从精准计时开始 | 烧烤食材计时器 v1.0</p>
+        </div>
+    </div>
+
+    <!-- 自定义食材模态框 -->
+    <div class="modal-overlay" id="customModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">➕ 添加自定义食材</h3>
+                <button class="close-btn" onclick="closeCustomModal()">×</button>
+            </div>
+            <form id="customIngredientForm" onsubmit="saveCustomIngredient(event)">
+                <div class="form-group">
+                    <label class="form-label">食材名称 *</label>
+                    <input type="text" id="customName" class="form-input" placeholder="例如：羊腰子、烤韭菜、烤馒头..." required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">推荐烤制时间（分钟） *</label>
+                        <input type="number" id="customTime" class="form-input" placeholder="例如：15" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">选择emoji图标</label>
+                        <select id="customEmoji" class="form-input">
+                            <option value="🥩">🥩 肉类</option>
+                            <option value="🍖">🍖 烤肉</option>
+                            <option value="🍗">🍗 鸡肉</option>
+                            <option value="🥓">🥓 培根</option>
+                            <option value="🐟">🐟 鱼类</option>
+                            <option value="🦐">🦐 虾类</option>
+                            <option value="🌽">🌽 玉米</option>
+                            <option value="🍆">🍆 茄子</option>
+                            <option value="🥔">🥔 土豆</option>
+                            <option value="🍄">🍄 蘑菇</option>
+                            <option value="🫑">🫑 青椒</option>
+                            <option value="🍞">🍞 面包</option>
+                            <option value="🥦">🥦 蔬菜</option>
+                            <option value="🧅">🧅 洋葱</option>
+                            <option value="🍅">🍅 番茄</option>
+                            <option value="🌶️">🌶️ 辣椒</option>
+                            <option value="🥜">🥜 花生</option>
+                            <option value="🍤">🍤 虾仁</option>
+                            <option value="🦑">🦑 鱿鱼</option>
+                            <option value="🦪">🦪 生蚝</option>
+                            <option value="🥚">🥚 蛋类</option>
+                            <option value="🧀">🧀 芝士</option>
+                            <option value="🍕">🍕 披萨</option>
+                            <option value="🌭">🌭 热狗</option>
+                            <option value="🍔">🍔 汉堡</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">可做菜品（用逗号分隔）</label>
+                    <input type="text" id="customDishes" class="form-input" placeholder="例如：烤羊腰, 香煎羊腰, 孜然羊腰">
+                    <div class="form-hint">每个菜品会使用相同的推荐烤制时间</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">推荐调料</label>
+                    <textarea id="customSeasoning" class="form-input form-textarea" placeholder="例如：孜然粉、辣椒粉、盐、料酒、生抽、蒜末..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">烤制小贴士</label>
+                    <textarea id="customTips" class="form-input form-textarea" placeholder="例如：建议烤制前腌制30分钟，中火烤制，勤翻面..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="modal-btn modal-btn-secondary" onclick="closeCustomModal()">取消</button>
+                    <button type="submit" class="modal-btn modal-btn-primary">保存食材</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -614,6 +1008,10 @@
         let remainingTime = 0;
         let isTimerRunning = false;
         let timerEndTime = null;
+        
+        // 自定义食材管理
+        let customIngredients = [];
+        let nextCustomId = 1000; // 自定义食材ID从1000开始，避免与默认食材冲突
 
         // DOM元素
         const ingredientsGrid = document.getElementById('ingredientsGrid');
@@ -628,26 +1026,366 @@
         const timerSection = document.getElementById('timerSection');
         const timerTitle = document.getElementById('timerTitle');
         const timerDisplay = document.getElementById('timerDisplay');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const customModal = document.getElementById('customModal');
 
         // 初始化
         function init() {
+            // 从localStorage加载自定义食材
+            loadCustomIngredients();
             renderIngredients();
             updateTimerDisplay(0);
+            
+            // 点击模态框外部关闭
+            customModal.addEventListener('click', function(e) {
+                if (e.target === customModal) {
+                    closeCustomModal();
+                }
+            });
+            
+            // 按下ESC键关闭模态框
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && customModal.classList.contains('active')) {
+                    closeCustomModal();
+                }
+            });
+        }
+
+        // 获取所有食材（默认 + 自定义）
+        function getAllIngredients() {
+            return [...ingredients, ...customIngredients];
+        }
+
+        // 加载自定义食材
+        function loadCustomIngredients() {
+            try {
+                const saved = localStorage.getItem('customIngredients');
+                if (saved) {
+                    customIngredients = JSON.parse(saved);
+                    // 计算下一个可用的ID
+                    if (customIngredients.length > 0) {
+                        const maxId = Math.max(...customIngredients.map(i => i.id));
+                        nextCustomId = Math.max(maxId + 1, 1000);
+                    }
+                }
+            } catch (e) {
+                console.error('加载自定义食材失败:', e);
+                customIngredients = [];
+            }
+        }
+
+        // 保存自定义食材到localStorage
+        function saveCustomIngredientsToStorage() {
+            try {
+                localStorage.setItem('customIngredients', JSON.stringify(customIngredients));
+            } catch (e) {
+                console.error('保存自定义食材失败:', e);
+            }
         }
 
         // 渲染食材列表
         function renderIngredients() {
             ingredientsGrid.innerHTML = '';
-            ingredients.forEach(ingredient => {
+            const allIngredients = getAllIngredients();
+            
+            allIngredients.forEach(ingredient => {
+                const isCustom = ingredient.id >= 1000;
                 const card = document.createElement('div');
-                card.className = `ingredient-card ${selectedIngredients.includes(ingredient.id) ? 'selected' : ''}`;
+                card.className = `ingredient-card ${selectedIngredients.includes(ingredient.id) ? 'selected' : ''} ${isCustom ? 'custom' : ''}`;
                 card.innerHTML = `
+                    ${isCustom ? '<span class="custom-badge">自定义</span>' : ''}
                     <div class="ingredient-emoji">${ingredient.emoji}</div>
                     <div class="ingredient-name">${ingredient.name}</div>
                 `;
                 card.onclick = () => toggleIngredientSelection(ingredient);
                 ingredientsGrid.appendChild(card);
             });
+        }
+
+        // ==================== 搜索功能 ====================
+        
+        // 处理搜索输入（回车键触发搜索）
+        function handleSearchInput(event) {
+            if (event.key === 'Enter') {
+                searchIngredients();
+            }
+        }
+
+        // 搜索食材
+        function searchIngredients() {
+            const query = searchInput.value.trim().toLowerCase();
+            
+            if (!query) {
+                // 清空搜索结果，显示所有食材
+                searchResults.style.display = 'none';
+                renderIngredients();
+                return;
+            }
+
+            const allIngredients = getAllIngredients();
+            const results = [];
+
+            // 模糊搜索：匹配名称、菜品、调料、小贴士
+            allIngredients.forEach(ingredient => {
+                let score = 0;
+                
+                // 完全匹配名称（最高优先级）
+                if (ingredient.name.toLowerCase() === query) {
+                    score += 100;
+                }
+                // 包含搜索词
+                else if (ingredient.name.toLowerCase().includes(query)) {
+                    score += 50;
+                }
+                
+                // 搜索菜品
+                ingredient.dishes.forEach(dish => {
+                    if (dish.name.toLowerCase().includes(query)) {
+                        score += 30;
+                    }
+                });
+                
+                // 搜索调料
+                if (ingredient.seasoning && ingredient.seasoning.toLowerCase().includes(query)) {
+                    score += 20;
+                }
+                
+                // 搜索小贴士
+                if (ingredient.tips && ingredient.tips.toLowerCase().includes(query)) {
+                    score += 10;
+                }
+                
+                if (score > 0) {
+                    results.push({
+                        ...ingredient,
+                        score,
+                        isCustom: ingredient.id >= 1000
+                    });
+                }
+            });
+
+            // 按匹配分数排序
+            results.sort((a, b) => b.score - a.score);
+
+            // 显示搜索结果
+            displaySearchResults(results, query);
+        }
+
+        // 显示搜索结果
+        function displaySearchResults(results, query) {
+            if (results.length === 0) {
+                // 无结果时显示提示，并提供添加自定义食材的选项
+                searchResults.style.display = 'block';
+                searchResults.innerHTML = `
+                    <div class="no-results">
+                        <div class="emoji">😕</div>
+                        <div style="font-weight: 600; margin-bottom: 10px;">未找到匹配的食材</div>
+                        <div style="color: #666; margin-bottom: 15px;">您搜索的"${query}"不在常用食材列表中</div>
+                        <button class="add-custom-btn" style="width: auto; margin: 0;" onclick="openCustomModalWithName('${query}')">
+                            ➕ 添加"${query}"为自定义食材
+                        </button>
+                    </div>
+                `;
+                
+                // 显示所有食材
+                renderIngredients();
+                return;
+            }
+
+            // 显示搜索结果
+            searchResults.style.display = 'block';
+            searchResults.innerHTML = `
+                <div class="search-results">
+                    <div style="font-weight: 600; margin-bottom: 10px; color: #333;">
+                        🔍 找到 ${results.length} 个匹配结果：
+                    </div>
+                    ${results.map(ingredient => `
+                        <div class="search-result-item" onclick="selectSearchResult(${ingredient.id})">
+                            <div class="search-result-name">
+                                ${ingredient.emoji} ${ingredient.name}
+                                ${ingredient.isCustom ? '<span style="background: #4CAF50; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; margin-left: 8px;">自定义</span>' : ''}
+                            </div>
+                            <div class="search-result-info">
+                                推荐烤制时间：${ingredient.recommendedTime} 分钟 | 
+                                菜品：${ingredient.dishes.map(d => d.name).join('、')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // 在食材列表中高亮显示匹配的食材
+            highlightMatchingIngredients(results);
+        }
+
+        // 高亮显示匹配的食材
+        function highlightMatchingIngredients(results) {
+            // 重新渲染所有食材，但匹配的会显示在前面
+            const allIngredients = getAllIngredients();
+            const matchedIds = new Set(results.map(r => r.id));
+            
+            // 排序：匹配的在前，然后按ID排序
+            const sortedIngredients = [...allIngredients].sort((a, b) => {
+                const aMatched = matchedIds.has(a.id);
+                const bMatched = matchedIds.has(b.id);
+                
+                if (aMatched && !bMatched) return -1;
+                if (!aMatched && bMatched) return 1;
+                return a.id - b.id;
+            });
+
+            // 重新渲染
+            ingredientsGrid.innerHTML = '';
+            sortedIngredients.forEach(ingredient => {
+                const isCustom = ingredient.id >= 1000;
+                const isMatched = matchedIds.has(ingredient.id);
+                const card = document.createElement('div');
+                card.className = `ingredient-card ${selectedIngredients.includes(ingredient.id) ? 'selected' : ''} ${isCustom ? 'custom' : ''}`;
+                card.style.opacity = isMatched ? '1' : '0.5';
+                card.innerHTML = `
+                    ${isCustom ? '<span class="custom-badge">自定义</span>' : ''}
+                    <div class="ingredient-emoji">${ingredient.emoji}</div>
+                    <div class="ingredient-name">${ingredient.name}</div>
+                `;
+                card.onclick = () => toggleIngredientSelection(ingredient);
+                ingredientsGrid.appendChild(card);
+            });
+        }
+
+        // 选择搜索结果
+        function selectSearchResult(id) {
+            const allIngredients = getAllIngredients();
+            const ingredient = allIngredients.find(i => i.id === id);
+            
+            if (ingredient) {
+                // 自动选中该食材
+                const index = selectedIngredients.indexOf(ingredient.id);
+                if (index === -1) {
+                    selectedIngredients.push(ingredient.id);
+                }
+                currentIngredient = ingredient;
+                setTimer(ingredient.recommendedTime * 60);
+                
+                renderIngredients();
+                renderDetail();
+                renderSelectedIngredients();
+                
+                // 滚动到详情区域
+                document.querySelector('.section:nth-child(2)').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ==================== 自定义食材功能 ====================
+        
+        // 打开自定义食材模态框
+        function openCustomModal() {
+            // 清空表单
+            document.getElementById('customIngredientForm').reset();
+            customModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        }
+
+        // 打开模态框并预填名称
+        function openCustomModalWithName(name) {
+            openCustomModal();
+            document.getElementById('customName').value = name;
+            document.getElementById('customTime').focus();
+        }
+
+        // 关闭自定义食材模态框
+        function closeCustomModal() {
+            customModal.classList.remove('active');
+            document.body.style.overflow = ''; // 恢复背景滚动
+        }
+
+        // 保存自定义食材
+        function saveCustomIngredient(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('customName').value.trim();
+            const time = parseInt(document.getElementById('customTime').value);
+            const emoji = document.getElementById('customEmoji').value;
+            const dishesInput = document.getElementById('customDishes').value.trim();
+            const seasoning = document.getElementById('customSeasoning').value.trim();
+            const tips = document.getElementById('customTips').value.trim();
+
+            // 验证
+            if (!name) {
+                alert('请输入食材名称！');
+                return;
+            }
+            
+            if (!time || time <= 0) {
+                alert('请输入有效的烤制时间！');
+                return;
+            }
+
+            // 检查是否已存在同名食材
+            const allIngredients = getAllIngredients();
+            const existing = allIngredients.find(i => i.name.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                const confirmUse = confirm(`食材"${name}"已存在，是否使用现有食材？\n\n点击"取消"可以创建新的自定义食材。`);
+                if (confirmUse) {
+                    closeCustomModal();
+                    selectSearchResult(existing.id);
+                    return;
+                }
+            }
+
+            // 解析菜品
+            let dishes = [];
+            if (dishesInput) {
+                dishes = dishesInput.split(/[,，]/).map(d => d.trim()).filter(d => d).map(d => ({
+                    name: d,
+                    time: time,
+                    unit: '分钟'
+                }));
+            }
+            
+            // 如果没有输入菜品，使用默认格式
+            if (dishes.length === 0) {
+                dishes = [{
+                    name: `烤${name}`,
+                    time: time,
+                    unit: '分钟'
+                }];
+            }
+
+            // 创建自定义食材对象
+            const newIngredient = {
+                id: nextCustomId++,
+                name: name,
+                emoji: emoji,
+                dishes: dishes,
+                recommendedTime: time,
+                seasoning: seasoning || '根据个人口味添加',
+                tips: tips || '建议根据实际情况调整烤制时间和温度'
+            };
+
+            // 添加到自定义食材数组
+            customIngredients.push(newIngredient);
+            
+            // 保存到localStorage
+            saveCustomIngredientsToStorage();
+
+            // 关闭模态框
+            closeCustomModal();
+
+            // 重新渲染食材列表
+            renderIngredients();
+
+            // 自动选中新添加的食材
+            selectedIngredients.push(newIngredient.id);
+            currentIngredient = newIngredient;
+            setTimer(newIngredient.recommendedTime * 60);
+            
+            renderIngredients();
+            renderDetail();
+            renderSelectedIngredients();
+
+            // 显示成功提示
+            alert(`✅ 自定义食材"${name}"添加成功！\n\n已自动选中并设置计时器。`);
         }
 
         // 切换食材选择
